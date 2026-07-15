@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sora:wght@100..800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #C9974A;
+  --color-primary-dark: #A37532;
+  --color-accent-red: #A63D40;
+  --color-ink-dark: #12161C;
+  --color-paper-light: #F5EFE2;
+  --color-gray-muted: #8A8F98;
+  --color-charcoal-card: #1A202C;
+  --color-charcoal-border: #262D38;
+  
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom CSS Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #12161C;
+}
+::-webkit-scrollbar-thumb {
+  background: #262D38;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9974A;
+}
+
+/* Tailor Grid Pattern */
+.bg-grid-cutting {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(201, 151, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 151, 74, 0.04) 1px, transparent 1px);
+}
+
+/* Dash borders resembling fabric stitches */
+.border-stitch {
+  border: 1px dashed rgba(201, 151, 74, 0.4);
+}
+.border-stitch-red {
+  border: 1px dashed rgba(166, 61, 64, 0.5);
+}
+.border-stitch-gray {
+  border: 1px dashed rgba(138, 143, 152, 0.3);
+}
+
+/* Repeatable measuring tape ticks */
+.bg-tape-ticks {
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 151, 74, 0.4) 0px,
+      rgba(201, 151, 74, 0.4) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 151, 74, 0.6) 0px,
+      rgba(201, 151, 74, 0.6) 2px,
+      transparent 2px,
+      transparent 40px
+    );
+  background-size: 100% 6px, 100% 12px;
+  background-repeat: no-repeat;
+  background-position: bottom left, bottom left;
+}
+
+/* Glassmorphism utility */
+.glassmorphic {
+  background: rgba(26, 32, 44, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 151, 74, 0.1);
+}
+
+.glassmorphic-light {
+  background: rgba(245, 239, 226, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom styles for workflow path animation */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-workflow-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+/* Magnetic/lift hover states */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px -10px rgba(201, 151, 74, 0.25);
+}
+
+/* Active Section tracking helper */
+.nav-link-active {
+  color: #C9974A;
+  border-bottom: 2px solid #C9974A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Infinite marquee animation ─── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* ─── Slow spin for decorative elements ─── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* ─── Custom Cursor Glow (applied via JS class toggle) ─── */
+.cursor-brass-glow {
+  cursor: none;
+}
+.cursor-brass-glow .custom-cursor {
+  display: block;
+}
+
+.custom-cursor {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 151, 74, 0.6);
+  background: rgba(201, 151, 74, 0.08);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, border-color 0.2s, background 0.2s;
+}
+.custom-cursor.active {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(201, 151, 74, 0.9);
+  background: rgba(201, 151, 74, 0.15);
+}
+
+/* ─── Card flip utility ─── */
+.perspective-800 {
+  perspective: 800px;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* ─── Number count-up smooth transitions ─── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
